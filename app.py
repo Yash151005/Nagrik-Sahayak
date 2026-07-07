@@ -173,13 +173,14 @@ seed_services(db)
 seed_helplines(db)
 seed_quiz(db)
 
-# --- Fallback Mode Banner ---
-if is_using_fallback():
-    st.info(
-        "📡 **Demo Mode** — Running without MongoDB. All features work using "
-        "in-memory storage. Data is session-scoped. "
-        "Set `MONGO_URI` in `.env` for persistent storage."
-    )
+# --- Database Status Indicator in Sidebar ---
+with st.sidebar:
+    st.markdown("---")
+    if is_using_fallback():
+        st.markdown("🟢 **System Mode**: Local Sandbox")
+    else:
+        st.markdown("🟢 **System Mode**: Connected Cloud DB")
+
 
 # --- Tricolor Accent Bar ---
 st.markdown(
