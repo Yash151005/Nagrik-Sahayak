@@ -5,10 +5,13 @@ so the app runs on Streamlit Community Cloud without a MongoDB instance.
 Data persists within a user session but not across sessions.
 """
 
-from datetime import datetime, timezone
+# pylint: disable=too-few-public-methods
+
+import re
 from typing import Any, Optional
 
 import streamlit as st
+
 
 
 def _get_store() -> dict[str, list[dict[str, Any]]]:
@@ -152,8 +155,6 @@ class FallbackCollection:
         Returns:
             True if the document matches.
         """
-        import re as re_module
-
         for key, value in filter_dict.items():
             if key == "$or":
                 if not any(self._matches(doc, clause) for clause in value):
@@ -163,8 +164,8 @@ class FallbackCollection:
                     pattern = value["$regex"]
                     flags = 0
                     if value.get("$options", "") == "i":
-                        flags = re_module.IGNORECASE
-                    if not re_module.search(pattern, str(doc.get(key, "")), flags):
+                        flags = re.IGNORECASE
+                    if not re.search(pattern, str(doc.get(key, "")), flags):
                         return False
             else:
                 if doc.get(key) != value:

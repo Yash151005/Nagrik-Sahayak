@@ -4,6 +4,9 @@ Provides multilingual UI labels and a language selector widget
 for English, Hindi, Marathi, Tamil, and Bengali.
 """
 
+# pylint: disable=line-too-long
+
+
 from typing import Optional
 
 import streamlit as st

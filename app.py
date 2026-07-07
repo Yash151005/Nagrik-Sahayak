@@ -45,7 +45,12 @@ st.markdown(
         margin-bottom: 1rem;
     }
     .tricolor-bar .saffron { flex: 1; background: #FF9933; }
-    .tricolor-bar .white { flex: 1; background: #FFFFFF; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; }
+    .tricolor-bar .white {
+        flex: 1;
+        background: #FFFFFF;
+        border-top: 1px solid #E5E7EB;
+        border-bottom: 1px solid #E5E7EB;
+    }
     .tricolor-bar .green { flex: 1; background: #138808; }
 
     /* App header */
